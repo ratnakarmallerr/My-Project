@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global helper: check if user is authenticated and is accessing their own path
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Checking if an ID is valid
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper to validate QRCode structure
+    function isValidQRCode(data, userId) {
+      return data.id is string && data.id.size() > 0 &&
+             data.userId == userId &&
+             data.label is string && data.label.size() <= 10000 &&
+             data.websiteUrl is string && data.websiteUrl.size() <= 10000 &&
+             (!('logoBase64' in data) || (data.logoBase64 is string && data.logoBase64.size() <= 500000));
+    }
+
+    match /users/{userId} {
+      match /qrcodes/{qrcodeId} {
+        allow read, delete: if isOwner(userId);
+        
+        allow create: if isOwner(userId) && 
+                         isValidId(qrcodeId) && 
+                         qrcodeId == request.resource.data.id &&
+                         isValidQRCode(request.resource.data, userId);
+                         
+        allow update: if isOwner(userId) && 
+                         qrcodeId == request.resource.data.id &&
+                         isValidQRCode(request.resource.data, userId) &&
+                         request.resource.data.userId == resource.data.userId &&
+                         request.resource.data.id == resource.data.id;
+      }
+    }
+  }
+}

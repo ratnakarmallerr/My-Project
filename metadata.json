@@ -1,0 +1,8 @@
+{
+  "name": "QR Code Vault",
+  "description": "A minimalist, secure, cloud-synced QR code generator and history manager. Create custom QR codes (squares, circles, rounded corners, rectangles), embed logos, and securely manage your codes with client-side encryption, offline support, and biometric locks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

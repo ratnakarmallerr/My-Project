@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "QRCode": {
+      "title": "QRCode",
+      "description": "A generated QR Code setup with design options, encrypted metadata, and offline synchronization capabilities.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "Client-side encrypted label string representation"
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Client-side encrypted website URL string representation"
+        },
+        "shape": {
+          "type": "string"
+        },
+        "dotStyle": {
+          "type": "string"
+        },
+        "cornerStyle": {
+          "type": "string"
+        },
+        "logoBase64": {
+          "type": "string",
+          "description": "Optional inlined small logo for offline sync"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "userId", "label", "websiteUrl", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/qrcodes/{qrcodeId}": {
+      "schema": "QRCode",
+      "description": "Collection of custom generated QR codes belonging to a specific authenticated user."
+    }
+  }
+}
